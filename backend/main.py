@@ -1,5 +1,6 @@
 import os
 import uuid
+import logging
 from datetime import datetime
 from typing import Any, Optional
 
@@ -831,7 +832,13 @@ def ai_chat_endpoint(payload: ChatMessageRequest):
                 "l": ["Back to lesson", "#lesson"] if topic_id else None,
             }
         except Exception:
-            pass
+            logging.exception(
+                "Gemini chat request failed. Falling back to the built-in Socratic response."
+            )
+    else:
+        logging.error(
+            "GEMINI_API_KEY is not configured. Falling back to the built-in Socratic response."
+        )
 
     # Socratic Coaching response
     tier_messages = {
